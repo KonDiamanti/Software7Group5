@@ -1,3 +1,6 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+
+# made by experiments/attack-db-comparison/make_variants.py, regenerate instead of committing
+experiments/attack-db-comparison/data/
