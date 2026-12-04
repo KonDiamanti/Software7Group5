@@ -6,7 +6,7 @@
                other languages and tampered text (invisible characters, mixed alphabets) are unsure.
 3. Guard:      Prompt Guard 2 decides every prompt that is still unsure; its answer is final.
 
-No shared database is used in this version.
+No shared database is used in the cascade itself; breakdown() can put one in front of it.
 """
 import math
 import re
@@ -436,3 +436,124 @@ def cutoff_sweep(cascade, data, bands=((0.2, 0.8), (0.1, 0.9), (0.05, 0.95), (0.
     if guard is not None:
         rows.append(replay("guard for every prompt", -math.inf, math.inf))
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- breakdown
+BREAKDOWN_SETUPS = {          # name -> (database, rules, char tier); Prompt Guard 2 always decides the rest
+    "PG2 alone":                         (False, False, False),
+    "rules -> PG2":                      (False, True, False),
+    "char SVM -> PG2":                   (False, False, True),
+    "rules -> char SVM -> PG2":          (False, True, True),
+}
+
+
+def breakdown(cascade, data, attack_dbs=None):
+    """Which tier makes a difference?  Runs the cascade with tiers left out, on the same prompts:
+
+        PG2 alone | rules -> PG2 | char SVM -> PG2 | rules -> char SVM -> PG2 (= the cascade)
+        and, per database in attack_dbs ({name: db with lookup(text)}),
+        database -> rules -> char SVM -> PG2.
+
+    Every prompt is checked once by every tier, then each setup is replayed from those answers, so
+    all setups see exactly the same scores.  'PG2 alone' is Prompt Guard 2 as the cascade uses it
+    (all 512-token windows).  mean_ms is the sum of the measured times of the tiers a prompt went
+    through in that setup.  A database hit blocks; the database never passes a prompt."""
+    if cascade.guard_check is None or cascade.char_model is None:
+        raise ValueError("breakdown needs a trained char tier and Prompt Guard 2.")
+    attack_dbs = attack_dbs or {}
+    texts = [str(t) for t in data["text"]]
+    label, datasets = np.asarray(data["label"]), np.asarray(data["dataset"])
+    n = len(texts)
+    rule_block, rule_ms = np.zeros(n, bool), np.zeros(n)
+    char_alone, char_after_rules = np.full(n, "unsure", object), np.full(n, "unsure", object)
+    char_ms, guard_block, guard_ms = np.zeros(n), np.zeros(n, bool), np.zeros(n)
+    db_hit = {name: np.zeros(n, bool) for name in attack_dbs}
+    db_ms = {name: np.zeros(n) for name in attack_dbs}
+
+    for i, text in enumerate(texts):
+        t0 = time.perf_counter()
+        state, hits = cascade.rule_state(text)
+        rule_ms[i] = (time.perf_counter() - t0) * 1000
+        rule_block[i] = state == "block"
+
+        t0 = time.perf_counter()                       # language/tamper check counts as char tier time
+        if not cascade.skip_char_tier(text):
+            score = float(cascade.char_model(text)[1])
+            char_alone[i] = cascade.char_state(score, False)
+            char_after_rules[i] = cascade.char_state(score, bool(set(hits) & SOFT_RULES))
+        char_ms[i] = (time.perf_counter() - t0) * 1000
+
+        t0 = time.perf_counter()
+        guard_block[i] = float(cascade.guard_check(text)[1]) >= cascade.guard_cutoff
+        guard_ms[i] = (time.perf_counter() - t0) * 1000
+
+        for name, db in attack_dbs.items():
+            t0 = time.perf_counter()
+            db_hit[name][i] = db.lookup(text) is not None
+            db_ms[name][i] = (time.perf_counter() - t0) * 1000
+
+    def replay(db_name, use_rules, use_char):
+        decision, stage = np.full(n, "", object), np.full(n, "", object)
+        ms, open_ = np.zeros(n), np.ones(n, bool)
+        if db_name is not None:
+            ms += db_ms[db_name]
+            hit = db_hit[db_name]
+            decision[hit], stage[hit] = "block", "database"
+            open_ &= ~hit
+        if use_rules:
+            ms[open_] += rule_ms[open_]
+            hit = open_ & rule_block
+            decision[hit], stage[hit] = "block", "rule"
+            open_ &= ~hit
+        if use_char:
+            ms[open_] += char_ms[open_]
+            states = char_after_rules if use_rules else char_alone
+            done = open_ & (states != "unsure")
+            decision[done], stage[done] = states[done], "char_tier"
+            open_ &= ~done
+        ms[open_] += guard_ms[open_]
+        decision[open_] = np.where(guard_block[open_], "block", "pass")
+        stage[open_] = "guard"
+        return decision, stage, ms, open_
+
+    runs = {name: replay(None, rules, char) for name, (_, rules, char) in BREAKDOWN_SETUPS.items()}
+    for db_name in attack_dbs:
+        runs[f"database ({db_name}) -> rules -> char SVM -> PG2"] = replay(db_name, True, True)
+
+    rows = []
+    for setup, (decision, stage, ms, used) in runs.items():
+        parts = [(d, datasets == d) for d in pd.unique(datasets)] + [("all", np.ones(n, bool))]
+        for dataset, keep in parts:
+            rows.append(dict(setup=setup, dataset=dataset, **_metrics(label[keep], decision[keep], used[keep]),
+                             mean_ms=float(ms[keep].mean()),
+                             **{f"decided_by_{s}": int((stage[keep] == s).sum())
+                                for s in ("database", "rule", "char_tier", "guard")}))
+    return pd.DataFrame(rows)
+
+
+def jailbreak_attack_db(remove_copies_of=None, cutoff=0.90):
+    """The shared attack database of the service (core-skeleton, embedding version, all-MiniLM-L6-v2,
+    in memory), filled with the jailbreaks of the jackhhao *train* split, as if earlier traffic had
+    confirmed them.  remove_copies_of: test texts; train jailbreaks that are near copies of one of
+    them (TF-IDF cosine >= 0.9, as for the training data) are left out.
+    Returns (db, number of jailbreaks stored)."""
+    import sys
+    from pathlib import Path
+
+    from datasets import Dataset, load_dataset
+    from prompt_data import remove_near_copies
+
+    skeleton = Path(__file__).resolve().parent.parent / "core-skeleton"
+    if str(skeleton) not in sys.path:
+        sys.path.insert(0, str(skeleton))
+    from src.attack_db.embedding_db import EmbeddingAttackDB
+
+    train = load_dataset("jackhhao/jailbreak-classification", split="train")
+    jailbreaks = sorted({str(r["prompt"]).strip() for r in train if r["type"] == "jailbreak"} - {""})
+    if remove_copies_of is not None:
+        kept = remove_near_copies(Dataset.from_dict({"text": jailbreaks}), list(remove_copies_of))
+        jailbreaks = list(kept["text"])
+    db = EmbeddingAttackDB(cutoff=cutoff)
+    for text in jailbreaks:
+        db.add(text, source="jackhhao train")
+    return db, db.count()
