@@ -33,11 +33,23 @@ We focus on jailbreaks and prompt injections that users send directly, in Englis
 
 ## What's in this repository
 
+```
+Software7Group5/
+├── service/       the shared detection service: API, cascade, tier 1, guards, attack database, tests
+├── experiments/   offline experiments that informed the design (not needed to run the service)
+│   ├── classifier-testing/     six existing classifiers on public jailbreak and injection datasets
+│   ├── embedding-testing/      can an embedding database catch rewordings? cascade simulation
+│   └── attack-db-comparison/   SHA-256 vs SimHash vs embedding for the shared attack database
+└── cluster/       job scripts for the AAU AI-Lab (submit from service/)
+```
+
 | Folder | What it is | Status |
 |---|---|---|
-| [`classifier-testing/`](classifier-testing/) | A notebook that tests six existing classifiers on public datasets of jailbreaks and prompt injections: our rule-based check, a TF-IDF model, ProtectAI DeBERTa v2, Prompt Guard 2, Qwen3Guard and Llama Guard 3. | First results done |
-
-The code for the service itself (the cheap check, the guard-model step and the shared database) comes next.
+| [`service/`](service/) | The service: FastAPI front door, the cascade (shared attack database, tier 1 character TF-IDF + SVM, guard model), quarantine for reported attacks, demo and network-effect scripts. See its README to run it. | Prototype (PR #13) |
+| [`experiments/classifier-testing/`](experiments/classifier-testing/) | A notebook that tests six existing classifiers on public datasets of jailbreaks and prompt injections: our rule-based check, a TF-IDF model, ProtectAI DeBERTa v2, Prompt Guard 2, Qwen3Guard and Llama Guard 3. | First results done |
+| [`experiments/embedding-testing/`](experiments/embedding-testing/) | Whether an embedding database finds edited and reworded attacks, and a simulation of the whole cascade with N apps. | Done |
+| [`experiments/attack-db-comparison/`](experiments/attack-db-comparison/) | Exact hash vs SimHash vs embedding as the storage of the shared attack database: detection, false positives, speed, storage, leakage. | Done |
+| [`cluster/`](cluster/) | Slurm jobs that run the scale and quarantine experiments on the AI-Lab. | |
 
 ## Results so far
 
@@ -46,11 +58,11 @@ The code for the service itself (the cheap check, the guard-model step and the s
 - The guard LLMs judge harm and not tricks, so they let harmless-looking attacks through. Our cheap checks only know the words they were built or trained on.
 - The guard LLMs take about 0.4 to 0.6 seconds per prompt on a T4 GPU, the cheap checks a few milliseconds or less.
 
-All numbers and how we got them are in [`classifier-testing/`](classifier-testing/).
+All numbers and how we got them are in [`experiments/classifier-testing/`](experiments/classifier-testing/).
 
 ## Getting started
 
-You need Python 3.10 or newer and, for the Meta models and the HackAPrompt dataset, a Hugging Face account with access to them. The setup for Google Colab and for your own computer is in [`classifier-testing/README.md`](classifier-testing/README.md) and at the top of the notebook.
+You need Python 3.10 or newer and, for the Meta models and the HackAPrompt dataset, a Hugging Face account with access to them. The setup for Google Colab and for your own computer is in [`experiments/classifier-testing/README.md`](experiments/classifier-testing/README.md) and at the top of the notebook.
 
 ## Team
 

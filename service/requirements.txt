@@ -1,0 +1,13 @@
+scikit-learn
+joblib
+numpy
+langdetect
+datasets
+pandas
+# attack database experiment (experiments/)
+nltk
+wordllama
+sentence-transformers
+fastapi
+httpx
+uvicorn
