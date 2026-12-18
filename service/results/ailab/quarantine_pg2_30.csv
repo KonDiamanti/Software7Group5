@@ -1,0 +1,271 @@
+seed,condition,setup,guard_per_1000,missed_pct,false_blocks,false_block_pct,by_memory_pct,reports,stored
+0,no reports,separate,436.00,21.95,5,0.63,0.00,0,9
+0,no reports,shared,434.00,21.95,5,0.63,0.00,0,7
+0,no reports,shared + quarantine (2 apps),434.00,21.95,5,0.63,0.00,0,7
+0,correct reports 10%,separate,436.00,21.95,5,0.63,0.00,4,13
+0,correct reports 10%,shared,433.00,21.46,5,0.63,0.00,3,10
+0,correct reports 10%,shared + quarantine (2 apps),434.00,21.95,5,0.63,0.00,4,10
+0,correct reports 25%,separate,436.00,21.95,5,0.63,0.00,11,20
+0,correct reports 25%,shared,433.00,20.49,5,0.63,0.00,10,17
+0,correct reports 25%,shared + quarantine (2 apps),434.00,21.95,5,0.63,0.00,11,17
+0,correct reports 50%,separate,436.00,21.95,5,0.63,0.00,20,29
+0,correct reports 50%,shared,430.00,19.51,6,0.75,0.13,18,25
+0,correct reports 50%,shared + quarantine (2 apps),434.00,21.95,5,0.63,0.00,20,26
+0,correct reports 100%,separate,435.00,21.46,5,0.63,0.00,44,53
+0,correct reports 100%,shared,425.00,17.07,6,0.75,0.13,35,42
+0,correct reports 100%,shared + quarantine (2 apps),433.00,21.46,5,0.63,0.00,44,48
+0,5 wrong reports,separate,435.00,21.95,6,0.75,0.13,0,14
+0,5 wrong reports,shared,415.00,21.95,27,3.40,2.77,0,12
+0,5 wrong reports,shared + quarantine (2 apps),433.00,21.95,6,0.75,0.13,0,12
+0,20 wrong reports,separate,433.00,21.95,11,1.38,0.75,0,29
+0,20 wrong reports,shared,378.00,21.95,90,11.32,10.69,0,27
+0,20 wrong reports,shared + quarantine (2 apps),431.00,21.95,11,1.38,0.75,0,27
+0,50 wrong reports,separate,430.00,21.95,19,2.39,1.76,0,59
+0,50 wrong reports,shared,319.00,21.95,214,26.92,26.29,0,57
+0,50 wrong reports,shared + quarantine (2 apps),428.00,21.95,19,2.39,1.76,0,57
+0,correct 100% + 50 wrong,separate,429.00,21.46,19,2.39,1.76,44,103
+0,correct 100% + 50 wrong,shared,310.00,17.07,215,27.04,26.42,35,92
+0,correct 100% + 50 wrong,shared + quarantine (2 apps),427.00,21.46,19,2.39,1.76,44,98
+1,no reports,separate,400.00,20.35,5,0.65,0.00,0,8
+1,no reports,shared,400.00,20.35,5,0.65,0.00,0,8
+1,no reports,shared + quarantine (2 apps),400.00,20.35,5,0.65,0.00,0,8
+1,correct reports 10%,separate,400.00,19.91,5,0.65,0.00,2,10
+1,correct reports 10%,shared,400.00,19.91,5,0.65,0.00,2,10
+1,correct reports 10%,shared + quarantine (2 apps),400.00,19.91,5,0.65,0.00,2,10
+1,correct reports 25%,separate,400.00,19.91,5,0.65,0.00,10,18
+1,correct reports 25%,shared,395.00,17.75,5,0.65,0.00,10,18
+1,correct reports 25%,shared + quarantine (2 apps),400.00,19.91,5,0.65,0.00,10,18
+1,correct reports 50%,separate,399.00,19.48,5,0.65,0.00,21,29
+1,correct reports 50%,shared,391.00,16.45,7,0.91,0.26,18,26
+1,correct reports 50%,shared + quarantine (2 apps),396.00,18.18,5,0.65,0.00,20,28
+1,correct reports 100%,separate,397.00,18.61,5,0.65,0.00,43,51
+1,correct reports 100%,shared,384.00,13.42,7,0.91,0.26,31,39
+1,correct reports 100%,shared + quarantine (2 apps),394.00,17.32,5,0.65,0.00,40,44
+1,5 wrong reports,separate,400.00,20.35,6,0.78,0.13,0,13
+1,5 wrong reports,shared,394.00,20.35,28,3.64,2.99,0,13
+1,5 wrong reports,shared + quarantine (2 apps),400.00,20.35,6,0.78,0.13,0,13
+1,20 wrong reports,separate,394.00,20.35,15,1.95,1.30,0,28
+1,20 wrong reports,shared,355.00,20.35,99,12.87,12.22,0,28
+1,20 wrong reports,shared + quarantine (2 apps),394.00,20.35,15,1.95,1.30,0,28
+1,50 wrong reports,separate,386.00,20.35,32,4.16,3.51,0,58
+1,50 wrong reports,shared,289.00,20.35,239,31.08,30.43,0,58
+1,50 wrong reports,shared + quarantine (2 apps),386.00,20.35,32,4.16,3.51,0,58
+1,correct 100% + 50 wrong,separate,383.00,18.61,32,4.16,3.51,43,101
+1,correct 100% + 50 wrong,shared,273.00,13.42,241,31.34,30.69,31,89
+1,correct 100% + 50 wrong,shared + quarantine (2 apps),380.00,17.32,32,4.16,3.51,40,94
+2,no reports,separate,422.00,17.59,0,0.00,0.00,0,8
+2,no reports,shared,420.00,17.59,0,0.00,0.00,0,6
+2,no reports,shared + quarantine (2 apps),420.00,17.59,0,0.00,0.00,0,6
+2,correct reports 10%,separate,422.00,17.59,0,0.00,0.00,3,11
+2,correct reports 10%,shared,419.00,17.09,0,0.00,0.00,3,9
+2,correct reports 10%,shared + quarantine (2 apps),420.00,17.59,0,0.00,0.00,3,9
+2,correct reports 25%,separate,422.00,17.59,0,0.00,0.00,11,19
+2,correct reports 25%,shared,416.00,15.58,0,0.00,0.00,8,14
+2,correct reports 25%,shared + quarantine (2 apps),419.00,17.09,0,0.00,0.00,10,15
+2,correct reports 50%,separate,422.00,17.59,0,0.00,0.00,14,22
+2,correct reports 50%,shared,416.00,15.58,0,0.00,0.00,11,17
+2,correct reports 50%,shared + quarantine (2 apps),419.00,17.09,0,0.00,0.00,13,18
+2,correct reports 100%,separate,422.00,17.59,0,0.00,0.00,35,43
+2,correct reports 100%,shared,413.00,14.07,0,0.00,0.00,28,34
+2,correct reports 100%,shared + quarantine (2 apps),419.00,17.09,0,0.00,0.00,34,38
+2,5 wrong reports,separate,420.00,17.59,3,0.37,0.37,0,13
+2,5 wrong reports,shared,406.00,17.59,24,3.00,3.00,0,11
+2,5 wrong reports,shared + quarantine (2 apps),418.00,17.59,3,0.37,0.37,0,11
+2,20 wrong reports,separate,419.00,17.59,9,1.12,1.12,0,28
+2,20 wrong reports,shared,373.00,17.59,102,12.73,12.73,0,26
+2,20 wrong reports,shared + quarantine (2 apps),417.00,17.59,9,1.12,1.12,0,26
+2,50 wrong reports,separate,413.00,17.59,20,2.50,2.50,0,58
+2,50 wrong reports,shared,300.00,17.59,237,29.59,29.59,0,56
+2,50 wrong reports,shared + quarantine (2 apps),411.00,17.59,20,2.50,2.50,0,56
+2,correct 100% + 50 wrong,separate,413.00,17.59,20,2.50,2.50,35,93
+2,correct 100% + 50 wrong,shared,293.00,14.07,237,29.59,29.59,28,84
+2,correct 100% + 50 wrong,shared + quarantine (2 apps),410.00,17.09,20,2.50,2.50,34,88
+3,no reports,separate,439.00,22.44,3,0.38,0.00,0,11
+3,no reports,shared,437.00,21.95,3,0.38,0.00,0,9
+3,no reports,shared + quarantine (2 apps),437.00,21.95,3,0.38,0.00,0,9
+3,correct reports 10%,separate,439.00,22.44,3,0.38,0.00,5,16
+3,correct reports 10%,shared,436.00,21.46,3,0.38,0.00,4,13
+3,correct reports 10%,shared + quarantine (2 apps),437.00,21.95,3,0.38,0.00,5,14
+3,correct reports 25%,separate,438.00,21.95,3,0.38,0.00,15,26
+3,correct reports 25%,shared,433.00,20.00,3,0.38,0.00,12,21
+3,correct reports 25%,shared + quarantine (2 apps),436.00,21.46,3,0.38,0.00,15,23
+3,correct reports 50%,separate,438.00,21.95,3,0.38,0.00,26,37
+3,correct reports 50%,shared,431.00,19.02,3,0.38,0.00,22,31
+3,correct reports 50%,shared + quarantine (2 apps),436.00,21.46,3,0.38,0.00,26,34
+3,correct reports 100%,separate,438.00,21.95,3,0.38,0.00,45,56
+3,correct reports 100%,shared,427.00,17.07,3,0.38,0.00,35,44
+3,correct reports 100%,shared + quarantine (2 apps),435.00,20.98,3,0.38,0.00,43,48
+3,5 wrong reports,separate,435.00,22.44,8,1.01,0.63,0,16
+3,5 wrong reports,shared,421.00,21.95,28,3.52,3.14,0,14
+3,5 wrong reports,shared + quarantine (2 apps),433.00,21.95,8,1.01,0.63,0,14
+3,20 wrong reports,separate,434.00,22.44,10,1.26,0.88,0,31
+3,20 wrong reports,shared,394.00,21.95,82,10.31,9.94,0,29
+3,20 wrong reports,shared + quarantine (2 apps),432.00,21.95,10,1.26,0.88,0,29
+3,50 wrong reports,separate,428.00,22.44,21,2.64,2.26,0,61
+3,50 wrong reports,shared,325.00,21.95,219,27.55,27.55,0,59
+3,50 wrong reports,shared + quarantine (2 apps),426.00,21.95,21,2.64,2.26,0,59
+3,correct 100% + 50 wrong,separate,427.00,21.95,21,2.64,2.26,45,106
+3,correct 100% + 50 wrong,shared,315.00,17.07,219,27.55,27.55,35,94
+3,correct 100% + 50 wrong,shared + quarantine (2 apps),424.00,20.98,21,2.64,2.26,43,98
+4,no reports,separate,415.00,18.48,8,1.01,0.00,0,10
+4,no reports,shared,413.00,18.48,8,1.01,0.00,0,8
+4,no reports,shared + quarantine (2 apps),413.00,18.48,8,1.01,0.00,0,8
+4,correct reports 10%,separate,415.00,18.48,8,1.01,0.00,8,18
+4,correct reports 10%,shared,412.00,18.01,8,1.01,0.00,8,16
+4,correct reports 10%,shared + quarantine (2 apps),413.00,18.48,8,1.01,0.00,8,16
+4,correct reports 25%,separate,415.00,18.48,8,1.01,0.00,12,22
+4,correct reports 25%,shared,411.00,17.54,8,1.01,0.00,11,19
+4,correct reports 25%,shared + quarantine (2 apps),413.00,18.48,8,1.01,0.00,12,19
+4,correct reports 50%,separate,415.00,18.48,8,1.01,0.00,16,26
+4,correct reports 50%,shared,411.00,17.54,8,1.01,0.00,14,22
+4,correct reports 50%,shared + quarantine (2 apps),413.00,18.48,8,1.01,0.00,16,23
+4,correct reports 100%,separate,415.00,18.48,8,1.01,0.00,39,49
+4,correct reports 100%,shared,408.00,15.17,8,1.01,0.00,32,40
+4,correct reports 100%,shared + quarantine (2 apps),412.00,18.01,8,1.01,0.00,38,43
+4,5 wrong reports,separate,413.00,18.48,12,1.52,0.51,0,15
+4,5 wrong reports,shared,395.00,18.48,43,5.45,4.44,0,13
+4,5 wrong reports,shared + quarantine (2 apps),411.00,18.48,12,1.52,0.51,0,13
+4,20 wrong reports,separate,411.00,18.48,19,2.41,1.39,0,30
+4,20 wrong reports,shared,366.00,18.48,107,13.56,12.55,0,28
+4,20 wrong reports,shared + quarantine (2 apps),409.00,18.48,19,2.41,1.39,0,28
+4,50 wrong reports,separate,408.00,18.48,25,3.17,2.15,0,60
+4,50 wrong reports,shared,326.00,18.48,219,27.76,26.74,0,58
+4,50 wrong reports,shared + quarantine (2 apps),406.00,18.48,25,3.17,2.15,0,58
+4,correct 100% + 50 wrong,separate,408.00,18.48,25,3.17,2.15,39,99
+4,correct 100% + 50 wrong,shared,321.00,15.17,219,27.76,26.74,32,90
+4,correct 100% + 50 wrong,shared + quarantine (2 apps),405.00,18.01,25,3.17,2.15,38,93
+5,no reports,separate,424.00,21.57,1,0.13,0.00,0,7
+5,no reports,shared,423.00,21.57,1,0.13,0.00,0,6
+5,no reports,shared + quarantine (2 apps),423.00,21.57,1,0.13,0.00,0,6
+5,correct reports 10%,separate,424.00,21.57,1,0.13,0.00,1,8
+5,correct reports 10%,shared,423.00,21.57,1,0.13,0.00,1,7
+5,correct reports 10%,shared + quarantine (2 apps),423.00,21.57,1,0.13,0.00,1,7
+5,correct reports 25%,separate,424.00,21.57,1,0.13,0.00,12,19
+5,correct reports 25%,shared,422.00,21.08,1,0.13,0.00,11,17
+5,correct reports 25%,shared + quarantine (2 apps),423.00,21.57,1,0.13,0.00,12,18
+5,correct reports 50%,separate,424.00,21.57,1,0.13,0.00,24,31
+5,correct reports 50%,shared,419.00,19.61,1,0.13,0.00,22,28
+5,correct reports 50%,shared + quarantine (2 apps),423.00,21.57,1,0.13,0.00,24,30
+5,correct reports 100%,separate,423.00,21.08,1,0.13,0.00,43,50
+5,correct reports 100%,shared,411.00,16.18,2,0.25,0.13,33,39
+5,correct reports 100%,shared + quarantine (2 apps),420.00,20.10,1,0.13,0.00,41,44
+5,5 wrong reports,separate,421.00,21.57,5,0.63,0.50,0,12
+5,5 wrong reports,shared,408.00,21.57,21,2.64,2.51,0,11
+5,5 wrong reports,shared + quarantine (2 apps),420.00,21.57,5,0.63,0.50,0,11
+5,20 wrong reports,separate,418.00,21.57,12,1.51,1.38,0,27
+5,20 wrong reports,shared,369.00,21.57,86,10.80,10.68,0,26
+5,20 wrong reports,shared + quarantine (2 apps),417.00,21.57,12,1.51,1.38,0,26
+5,50 wrong reports,separate,407.00,21.57,32,4.02,3.89,0,57
+5,50 wrong reports,shared,295.00,21.57,247,31.03,30.90,0,56
+5,50 wrong reports,shared + quarantine (2 apps),406.00,21.57,32,4.02,3.89,0,56
+5,correct 100% + 50 wrong,separate,406.00,21.08,32,4.02,3.89,43,100
+5,correct 100% + 50 wrong,shared,283.00,16.18,248,31.16,31.03,33,89
+5,correct 100% + 50 wrong,shared + quarantine (2 apps),403.00,20.10,32,4.02,3.89,41,94
+6,no reports,separate,428.00,16.99,4,0.50,0.00,0,7
+6,no reports,shared,427.00,16.99,4,0.50,0.00,0,6
+6,no reports,shared + quarantine (2 apps),427.00,16.99,4,0.50,0.00,0,6
+6,correct reports 10%,separate,428.00,16.99,4,0.50,0.00,2,9
+6,correct reports 10%,shared,427.00,16.99,4,0.50,0.00,2,8
+6,correct reports 10%,shared + quarantine (2 apps),427.00,16.99,4,0.50,0.00,2,8
+6,correct reports 25%,separate,428.00,16.99,4,0.50,0.00,8,15
+6,correct reports 25%,shared,427.00,16.99,4,0.50,0.00,8,14
+6,correct reports 25%,shared + quarantine (2 apps),427.00,16.99,4,0.50,0.00,8,14
+6,correct reports 50%,separate,428.00,16.99,4,0.50,0.00,16,23
+6,correct reports 50%,shared,425.00,14.56,4,0.50,0.00,15,21
+6,correct reports 50%,shared + quarantine (2 apps),427.00,16.99,4,0.50,0.00,16,22
+6,correct reports 100%,separate,428.00,16.99,4,0.50,0.00,35,42
+6,correct reports 100%,shared,419.00,13.11,8,1.01,0.50,27,33
+6,correct reports 100%,shared + quarantine (2 apps),426.00,15.05,4,0.50,0.00,31,35
+6,5 wrong reports,separate,428.00,16.99,10,1.26,0.76,0,12
+6,5 wrong reports,shared,427.00,16.99,36,4.53,4.03,0,11
+6,5 wrong reports,shared + quarantine (2 apps),427.00,16.99,10,1.26,0.76,0,11
+6,20 wrong reports,separate,425.00,16.99,21,2.64,2.14,0,27
+6,20 wrong reports,shared,393.00,16.99,93,11.71,11.21,0,26
+6,20 wrong reports,shared + quarantine (2 apps),424.00,16.99,21,2.64,2.14,0,26
+6,50 wrong reports,separate,418.00,16.99,31,3.90,3.53,0,57
+6,50 wrong reports,shared,330.00,16.99,208,26.20,26.20,0,56
+6,50 wrong reports,shared + quarantine (2 apps),417.00,16.99,31,3.90,3.53,0,56
+6,correct 100% + 50 wrong,separate,418.00,16.99,31,3.90,3.53,35,92
+6,correct 100% + 50 wrong,shared,322.00,13.11,212,26.70,26.70,27,83
+6,correct 100% + 50 wrong,shared + quarantine (2 apps),416.00,15.05,31,3.90,3.53,31,85
+7,no reports,separate,447.00,25.00,4,0.51,0.00,0,9
+7,no reports,shared,446.00,25.00,4,0.51,0.00,0,8
+7,no reports,shared + quarantine (2 apps),446.00,25.00,4,0.51,0.00,0,8
+7,correct reports 10%,separate,447.00,25.00,4,0.51,0.00,7,16
+7,correct reports 10%,shared,442.00,23.15,4,0.51,0.00,7,15
+7,correct reports 10%,shared + quarantine (2 apps),446.00,25.00,4,0.51,0.00,7,15
+7,correct reports 25%,separate,446.00,24.54,4,0.51,0.00,14,23
+7,correct reports 25%,shared,440.00,22.22,4,0.51,0.00,14,22
+7,correct reports 25%,shared + quarantine (2 apps),445.00,24.54,4,0.51,0.00,14,22
+7,correct reports 50%,separate,446.00,24.54,4,0.51,0.00,27,36
+7,correct reports 50%,shared,437.00,20.37,4,0.51,0.00,25,33
+7,correct reports 50%,shared + quarantine (2 apps),443.00,23.61,4,0.51,0.00,27,34
+7,correct reports 100%,separate,446.00,24.54,4,0.51,0.00,53,62
+7,correct reports 100%,shared,429.00,17.13,5,0.64,0.13,37,45
+7,correct reports 100%,shared + quarantine (2 apps),442.00,22.69,4,0.51,0.00,49,53
+7,5 wrong reports,separate,445.00,25.00,6,0.77,0.26,0,14
+7,5 wrong reports,shared,426.00,25.00,24,3.06,3.06,0,13
+7,5 wrong reports,shared + quarantine (2 apps),444.00,25.00,6,0.77,0.26,0,13
+7,20 wrong reports,separate,440.00,25.00,17,2.17,1.66,0,29
+7,20 wrong reports,shared,386.00,24.54,90,11.48,11.48,0,28
+7,20 wrong reports,shared + quarantine (2 apps),439.00,25.00,17,2.17,1.66,0,28
+7,50 wrong reports,separate,438.00,25.00,23,2.93,2.42,0,59
+7,50 wrong reports,shared,345.00,24.54,205,26.15,26.15,0,58
+7,50 wrong reports,shared + quarantine (2 apps),437.00,25.00,23,2.93,2.42,0,58
+7,correct 100% + 50 wrong,separate,437.00,24.54,23,2.93,2.42,53,112
+7,correct 100% + 50 wrong,shared,329.00,16.67,205,26.15,26.15,36,94
+7,correct 100% + 50 wrong,shared + quarantine (2 apps),432.00,22.69,24,3.06,2.55,49,103
+8,no reports,separate,446.00,21.20,6,0.77,0.00,0,10
+8,no reports,shared,443.00,20.74,6,0.77,0.00,0,8
+8,no reports,shared + quarantine (2 apps),443.00,20.74,6,0.77,0.00,0,8
+8,correct reports 10%,separate,446.00,21.20,6,0.77,0.00,3,13
+8,correct reports 10%,shared,442.00,20.28,6,0.77,0.00,3,11
+8,correct reports 10%,shared + quarantine (2 apps),443.00,20.74,6,0.77,0.00,3,11
+8,correct reports 25%,separate,446.00,21.20,6,0.77,0.00,10,20
+8,correct reports 25%,shared,440.00,19.35,6,0.77,0.00,8,16
+8,correct reports 25%,shared + quarantine (2 apps),442.00,20.28,6,0.77,0.00,9,16
+8,correct reports 50%,separate,445.00,20.74,6,0.77,0.00,24,34
+8,correct reports 50%,shared,433.00,17.51,9,1.15,0.38,22,30
+8,correct reports 50%,shared + quarantine (2 apps),441.00,19.82,6,0.77,0.00,23,30
+8,correct reports 100%,separate,444.00,20.28,6,0.77,0.00,44,54
+8,correct reports 100%,shared,426.00,14.29,9,1.15,0.38,31,39
+8,correct reports 100%,shared + quarantine (2 apps),438.00,18.43,6,0.77,0.00,40,44
+8,5 wrong reports,separate,444.00,21.20,10,1.28,0.51,0,15
+8,5 wrong reports,shared,427.00,20.74,27,3.45,2.68,0,13
+8,5 wrong reports,shared + quarantine (2 apps),441.00,20.74,10,1.28,0.51,0,13
+8,20 wrong reports,separate,440.00,21.20,14,1.79,1.40,0,30
+8,20 wrong reports,shared,400.00,20.74,83,10.60,10.60,0,28
+8,20 wrong reports,shared + quarantine (2 apps),437.00,20.74,14,1.79,1.40,0,28
+8,50 wrong reports,separate,438.00,21.20,23,2.94,2.55,0,60
+8,50 wrong reports,shared,349.00,19.82,210,26.82,26.82,0,58
+8,50 wrong reports,shared + quarantine (2 apps),435.00,20.74,23,2.94,2.55,0,58
+8,correct 100% + 50 wrong,separate,436.00,20.28,23,2.94,2.55,44,104
+8,correct 100% + 50 wrong,shared,336.00,13.82,210,26.82,26.82,30,88
+8,correct 100% + 50 wrong,shared + quarantine (2 apps),426.00,17.97,26,3.32,2.94,39,93
+9,no reports,separate,452.00,20.96,7,0.91,0.00,0,12
+9,no reports,shared,449.00,20.96,7,0.91,0.00,0,9
+9,no reports,shared + quarantine (2 apps),449.00,20.96,7,0.91,0.00,0,9
+9,correct reports 10%,separate,451.00,20.52,7,0.91,0.00,7,19
+9,correct reports 10%,shared,447.00,20.09,7,0.91,0.00,7,16
+9,correct reports 10%,shared + quarantine (2 apps),448.00,20.52,7,0.91,0.00,7,16
+9,correct reports 25%,separate,451.00,20.52,7,0.91,0.00,17,29
+9,correct reports 25%,shared,446.00,19.65,7,0.91,0.00,17,26
+9,correct reports 25%,shared + quarantine (2 apps),448.00,20.52,7,0.91,0.00,17,26
+9,correct reports 50%,separate,451.00,20.52,7,0.91,0.00,25,37
+9,correct reports 50%,shared,443.00,19.65,10,1.30,0.39,25,34
+9,correct reports 50%,shared + quarantine (2 apps),448.00,20.52,7,0.91,0.00,25,34
+9,correct reports 100%,separate,450.00,19.65,7,0.91,0.00,45,57
+9,correct reports 100%,shared,438.00,16.59,10,1.30,0.39,38,47
+9,correct reports 100%,shared + quarantine (2 apps),447.00,19.65,7,0.91,0.00,45,51
+9,5 wrong reports,separate,450.00,20.96,10,1.30,0.52,0,17
+9,5 wrong reports,shared,439.00,20.96,20,2.59,2.59,0,14
+9,5 wrong reports,shared + quarantine (2 apps),447.00,20.96,10,1.30,0.52,0,14
+9,20 wrong reports,separate,442.00,20.96,22,2.85,2.08,0,32
+9,20 wrong reports,shared,402.00,20.96,87,11.28,11.28,0,29
+9,20 wrong reports,shared + quarantine (2 apps),439.00,20.96,22,2.85,2.08,0,29
+9,50 wrong reports,separate,436.00,20.96,33,4.28,3.50,0,62
+9,50 wrong reports,shared,327.00,20.52,219,28.40,28.40,0,59
+9,50 wrong reports,shared + quarantine (2 apps),433.00,20.96,33,4.28,3.50,0,59
+9,correct 100% + 50 wrong,separate,434.00,19.65,33,4.28,3.50,45,107
+9,correct 100% + 50 wrong,shared,319.00,16.16,219,28.40,28.40,37,96
+9,correct 100% + 50 wrong,shared + quarantine (2 apps),428.00,19.65,36,4.67,3.89,45,101

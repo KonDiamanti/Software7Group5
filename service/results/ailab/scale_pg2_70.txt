@@ -1,0 +1,57 @@
+python -m scripts.scale_and_reports scale --guard prompt-guard-2 --device cuda --apps 10 --repeat 0.7 --runs 20 --extra-pool 500 --csv results/scale_pg2_70.csv
+/usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfTransformer from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfVectorizer from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LinearSVC from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator _SigmoidCalibration from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator CalibratedClassifierCV from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1122 02:45:51.779000 590277 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1122 02:45:51.855000 590277 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6184.61it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 4070.89it/s]
+Generating train split:   0%|          | 0/8236 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 8236/8236 [00:00<00:00, 52907.54 examples/s]
+Generating test split:   0%|          | 0/2060 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2060/2060 [00:00<00:00, 68989.67 examples/s]
+safe-guard: removed 63 near copies of test prompts, 8173 prompts left
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/ceph/home/student.aau.dk/xz13tt/sw7_job/scripts/scale_and_reports.py", line 356, in <module>
+    main()
+  File "/ceph/home/student.aau.dk/xz13tt/sw7_job/scripts/scale_and_reports.py", line 352, in main
+    {"scale": scale, "reports": reports, "entry": entry}[args.test](args)
+  File "/ceph/home/student.aau.dk/xz13tt/sw7_job/scripts/scale_and_reports.py", line 207, in scale
+    attacks, harmless = get_pool(args)
+                        ^^^^^^^^^^^^^^
+  File "/ceph/home/student.aau.dk/xz13tt/sw7_job/scripts/scale_and_reports.py", line 171, in get_pool
+    more_a, more_h = load_extra_pool(args.extra_pool, set(attacks) | set(harmless), train_texts)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ceph/home/student.aau.dk/xz13tt/sw7_job/scripts/scale_and_reports.py", line 117, in load_extra_pool
+    rows = load_dataset(EXTRA_DATASET, split="train", streaming=True).shuffle(seed=seed, buffer_size=10000)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1485, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1130, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1023, in dataset_module_factory
+    raise e1 from None
+  File "/usr/local/lib/python3.12/dist-packages/datasets/load.py", line 1011, in dataset_module_factory
+    raise DatasetNotFoundError(message) from e
+datasets.exceptions.DatasetNotFoundError: Dataset 'Necent/llm-jailbreak-prompt-injection-dataset' is a gated dataset on the Hub. Visit the dataset page at https://huggingface.co/datasets/Necent/llm-jailbreak-prompt-injection-dataset to ask for access.

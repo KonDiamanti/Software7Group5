@@ -1,0 +1,91 @@
+seed,condition,share,guard_per_1000,missed_pct,false_blocks,false_block_pct,by_memory_pct,reports,stored
+0,no reports,False,443.00,20.90,4,0.50,0.00,0,2
+0,no reports,True,441.00,19.90,4,0.50,0.00,0,2
+0,correct reports 10%,False,442.00,19.90,4,0.50,0.00,5,7
+0,correct reports 10%,True,434.00,15.92,4,0.50,0.00,4,6
+0,correct reports 25%,False,442.00,19.90,4,0.50,0.00,11,13
+0,correct reports 25%,True,434.00,15.42,4,0.50,0.00,9,11
+0,correct reports 50%,False,442.00,19.90,4,0.50,0.00,21,23
+0,correct reports 50%,True,433.00,12.94,4,0.50,0.00,13,15
+0,correct reports 100%,False,442.00,19.40,4,0.50,0.00,39,41
+0,correct reports 100%,True,430.00,10.45,4,0.50,0.00,21,23
+0,5 wrong reports,False,440.00,20.90,7,0.88,0.38,0,7
+0,5 wrong reports,True,418.00,19.90,30,3.75,3.25,0,7
+0,20 wrong reports,False,437.00,20.90,12,1.50,1.00,0,22
+0,20 wrong reports,True,380.00,19.90,105,13.14,12.64,0,22
+0,50 wrong reports,False,430.00,20.90,24,3.00,2.50,0,52
+0,50 wrong reports,True,305.00,19.90,252,31.54,31.04,0,52
+0,correct 100% + 50 wrong,False,429.00,19.40,24,3.00,2.50,39,91
+0,correct 100% + 50 wrong,True,294.00,10.45,252,31.54,31.04,21,73
+1,no reports,False,432.00,27.01,8,1.01,0.00,0,3
+1,no reports,True,431.00,27.01,8,1.01,0.00,0,2
+1,correct reports 10%,False,432.00,27.01,8,1.01,0.00,4,7
+1,correct reports 10%,True,416.00,19.43,8,1.01,0.00,3,5
+1,correct reports 25%,False,431.00,26.54,8,1.01,0.00,11,14
+1,correct reports 25%,True,409.00,16.11,8,1.01,0.00,7,9
+1,correct reports 50%,False,428.00,25.12,8,1.01,0.00,25,28
+1,correct reports 50%,True,405.00,12.80,8,1.01,0.00,13,15
+1,correct reports 100%,False,424.00,22.27,8,1.01,0.00,47,50
+1,correct reports 100%,True,402.00,9.95,8,1.01,0.00,21,23
+1,5 wrong reports,False,431.00,27.01,13,1.65,0.63,0,8
+1,5 wrong reports,True,423.00,27.01,32,4.06,3.04,0,7
+1,20 wrong reports,False,424.00,27.01,20,2.53,1.52,0,23
+1,20 wrong reports,True,376.00,27.01,114,14.45,13.43,0,22
+1,50 wrong reports,False,419.00,27.01,29,3.68,2.66,0,53
+1,50 wrong reports,True,305.00,27.01,242,30.67,29.66,0,52
+1,correct 100% + 50 wrong,False,411.00,22.27,29,3.68,2.66,47,100
+1,correct 100% + 50 wrong,True,276.00,9.95,242,30.67,29.66,21,73
+2,no reports,False,467.00,23.96,1,0.12,0.00,0,5
+2,no reports,True,464.00,23.96,1,0.12,0.00,0,2
+2,correct reports 10%,False,467.00,23.44,1,0.12,0.00,3,8
+2,correct reports 10%,True,461.00,21.35,1,0.12,0.00,3,5
+2,correct reports 25%,False,466.00,22.92,1,0.12,0.00,11,16
+2,correct reports 25%,True,446.00,13.54,1,0.12,0.00,9,11
+2,correct reports 50%,False,466.00,22.92,1,0.12,0.00,22,27
+2,correct reports 50%,True,442.00,11.46,1,0.12,0.00,12,14
+2,correct reports 100%,False,461.00,20.31,1,0.12,0.00,39,44
+2,correct reports 100%,True,437.00,8.85,1,0.12,0.00,17,19
+2,5 wrong reports,False,466.00,23.96,6,0.74,0.62,0,10
+2,5 wrong reports,True,450.00,23.96,22,2.72,2.60,0,7
+2,20 wrong reports,False,463.00,23.96,15,1.86,1.73,0,25
+2,20 wrong reports,True,417.00,23.96,87,10.77,10.64,0,22
+2,50 wrong reports,False,452.00,23.96,33,4.08,3.96,0,55
+2,50 wrong reports,True,338.00,23.96,220,27.23,27.23,0,52
+2,correct 100% + 50 wrong,False,446.00,20.31,33,4.08,3.96,39,94
+2,correct 100% + 50 wrong,True,311.00,8.85,220,27.23,27.23,17,69
+3,no reports,False,427.00,15.98,4,0.51,0.00,0,8
+3,no reports,True,424.00,15.53,4,0.51,0.00,0,6
+3,correct reports 10%,False,427.00,15.98,4,0.51,0.00,4,12
+3,correct reports 10%,True,420.00,13.70,4,0.51,0.00,4,10
+3,correct reports 25%,False,427.00,15.98,4,0.51,0.00,11,19
+3,correct reports 25%,True,415.00,11.42,4,0.51,0.00,8,14
+3,correct reports 50%,False,425.00,15.07,4,0.51,0.00,19,27
+3,correct reports 50%,True,412.00,9.59,4,0.51,0.00,12,18
+3,correct reports 100%,False,424.00,14.61,4,0.51,0.00,32,40
+3,correct reports 100%,True,409.00,8.22,4,0.51,0.00,18,24
+3,5 wrong reports,False,426.00,15.98,5,0.64,0.13,0,13
+3,5 wrong reports,True,414.00,15.53,22,2.82,2.30,0,11
+3,20 wrong reports,False,423.00,15.98,12,1.54,1.02,0,28
+3,20 wrong reports,True,388.00,15.53,81,10.37,9.86,0,26
+3,50 wrong reports,False,415.00,15.98,26,3.33,2.82,0,58
+3,50 wrong reports,True,316.00,15.53,213,27.27,27.27,0,56
+3,correct 100% + 50 wrong,False,412.00,14.61,26,3.33,2.82,32,90
+3,correct 100% + 50 wrong,True,301.00,8.22,213,27.27,27.27,18,74
+4,no reports,False,441.00,23.08,4,0.50,0.00,0,11
+4,no reports,True,435.00,23.08,4,0.50,0.00,0,5
+4,correct reports 10%,False,440.00,22.56,4,0.50,0.00,6,17
+4,correct reports 10%,True,430.00,20.00,4,0.50,0.00,6,11
+4,correct reports 25%,False,439.00,22.05,4,0.50,0.00,17,28
+4,correct reports 25%,True,427.00,15.90,4,0.50,0.00,13,18
+4,correct reports 50%,False,439.00,22.05,4,0.50,0.00,28,39
+4,correct reports 50%,True,426.00,14.36,4,0.50,0.00,19,24
+4,correct reports 100%,False,439.00,22.05,4,0.50,0.00,43,54
+4,correct reports 100%,True,423.00,12.31,4,0.50,0.00,24,29
+4,5 wrong reports,False,440.00,23.08,7,0.87,0.37,0,16
+4,5 wrong reports,True,423.00,23.08,32,3.98,3.48,0,10
+4,20 wrong reports,False,439.00,23.08,11,1.37,0.87,0,31
+4,20 wrong reports,True,394.00,23.08,98,12.17,11.68,0,25
+4,50 wrong reports,False,433.00,23.08,21,2.61,2.11,0,61
+4,50 wrong reports,True,345.00,23.08,232,28.82,28.32,0,55
+4,correct 100% + 50 wrong,False,431.00,22.05,21,2.61,2.11,43,104
+4,correct 100% + 50 wrong,True,333.00,12.31,232,28.82,28.32,24,79

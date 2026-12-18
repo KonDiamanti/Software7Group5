@@ -1,0 +1,24 @@
+fresh set: 0 prompts from results/fresh_scores.csv, without authors ['assistant']
+
+=== injection: 0 attacks against 0 harmless prompts (fresh set)
+guard                   caught     FA  FA hard    AUC  @FA1%  @FA2%     ms
+ProtectAI DeBERTa v2       nan    nan      nan    nan    nan    nan    nan
+Prompt Guard 2 (86M)       nan    nan      nan    nan    nan    nan    nan
+AUC difference ProtectAI minus Prompt Guard 2: +nan [+nan, +nan]
+caught at 2% false alarms, same difference:   +nan [+nan, +nan]
+VERDICT injection: no clear difference; tiebreak 1 (fewer false alarms at the default cutoff): equal
+
+=== jailbreak: 0 attacks against 0 harmless prompts (fresh set)
+guard                   caught     FA  FA hard    AUC  @FA1%  @FA2%     ms
+ProtectAI DeBERTa v2       nan    nan      nan    nan    nan    nan    nan
+Prompt Guard 2 (86M)       nan    nan      nan    nan    nan    nan    nan
+AUC difference ProtectAI minus Prompt Guard 2: +nan [+nan, +nan]
+caught at 2% false alarms, same difference:   +nan [+nan, +nan]
+VERDICT jailbreak: no clear difference; tiebreak 1 (fewer false alarms at the default cutoff): equal
+
+=== contamination check: AUC on the old public sets against the fresh set
+ProtectAI DeBERTa v2   old 0.987  fresh nan  change +nan
+Prompt Guard 2 (86M)   old 0.975  fresh nan  change +nan
+
+=== FINAL (see DECISION_RULE.md)
+no clear difference in both types: the tiebreakers decide (false alarms, then availability, then speed)

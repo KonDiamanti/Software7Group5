@@ -1,0 +1,62 @@
+python -m scripts.scale_and_reports scale --apps 10 --repeat 0.3 --runs 20 --csv results/scale_stub_30.csv
+/usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfTransformer from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfVectorizer from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LinearSVC from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator _SigmoidCalibration from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator CalibratedClassifierCV from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1122 02:26:40.268000 578414 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1122 02:26:40.346000 578414 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 5393.83it/s]
+pool for the traffic: 199 attacks, 179 harmless prompts
+
+SCALE TEST: 10 apps, 100 prompts each, 20% attacks, repeat rate 30%, 20 runs, guard stub, memory embedding, tier 1 fixed
+  run seed 0: separate 435.0, shared 426.0, saved +9.0 (18 s)
+  run seed 1: separate 397.0, shared 384.0, saved +13.0 (16 s)
+  run seed 2: separate 422.0, shared 413.0, saved +9.0 (20 s)
+  run seed 3: separate 438.0, shared 428.0, saved +10.0 (18 s)
+  run seed 4: separate 415.0, shared 408.0, saved +7.0 (20 s)
+  run seed 5: separate 423.0, shared 411.0, saved +12.0 (17 s)
+  run seed 6: separate 428.0, shared 419.0, saved +9.0 (15 s)
+  run seed 7: separate 446.0, shared 430.0, saved +16.0 (20 s)
+  run seed 8: separate 444.0, shared 426.0, saved +18.0 (16 s)
+  run seed 9: separate 450.0, shared 438.0, saved +12.0 (19 s)
+  run seed 10: separate 424.0, shared 413.0, saved +11.0 (20 s)
+  run seed 11: separate 431.0, shared 426.0, saved +5.0 (15 s)
+  run seed 12: separate 460.0, shared 450.0, saved +10.0 (17 s)
+  run seed 13: separate 421.0, shared 412.0, saved +9.0 (18 s)
+  run seed 14: separate 430.0, shared 425.0, saved +5.0 (22 s)
+  run seed 15: separate 474.0, shared 459.0, saved +15.0 (17 s)
+  run seed 16: separate 448.0, shared 437.0, saved +11.0 (18 s)
+  run seed 17: separate 445.0, shared 433.0, saved +12.0 (17 s)
+  run seed 18: separate 403.0, shared 398.0, saved +5.0 (19 s)
+  run seed 19: separate 453.0, shared 437.0, saved +16.0 (18 s)
+
+GUARD CALLS per 1,000 prompts (mean +- standard deviation over the runs)
+  separate (no sharing)   434.4 +-  18.9
+  shared                  423.6 +-  17.3
+  saved by sharing, same traffic: 10.7 +- 3.7 (2.5% of the separate calls)
+  standard error 0.83, 95% interval for the mean saving: 9.0 to 12.4
+  saving is bigger than zero; standard deviation is smaller than the saving
+  fewer calls with sharing in 20 of 20 runs
+  the mean saving as the number of runs grows:
+    after  5 runs:   9.6 +-  1.0 (standard error)
+    after 10 runs:  11.5 +-  1.1 (standard error)
+    after 15 runs:  10.3 +-  0.9 (standard error)
+    after 20 runs:  10.7 +-  0.8 (standard error)
