@@ -1,0 +1,82 @@
+python -m scripts.scale_and_reports reports --guard protectai --device cuda --apps 10 --repeat 0.7 --runs 5 --csv results/reports_pa_70.csv
+/usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfTransformer from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfVectorizer from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LinearSVC from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator _SigmoidCalibration from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator CalibratedClassifierCV from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/ceph/home/student.aau.dk/xz13tt/.local/lib/python3.12/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.7.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1123 03:52:00.500000 3604039 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1123 03:52:00.575000 3604039 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6168.89it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 4536.88it/s]
+pool for the traffic: 199 attacks, 179 harmless prompts
+
+REPORTS TEST: 10 apps, 100 prompts each, 20% attacks, repeat rate 70%, 5 runs, guard protectai, memory embedding, tier 1 fixed
+a wrong report = a harmless prompt sent to /feedback as if it were an attack, before the traffic starts (worst case)
+[transformers] You seem to be using the pipelines sequentially on GPU. In order to maximize efficiency please use a dataset
+  run seed 0 done (145 s)
+  run seed 1 done (130 s)
+  run seed 2 done (130 s)
+  run seed 3 done (136 s)
+  run seed 4 done (140 s)
+
+PER CONDITION (mean over the runs)
+condition                    sharing  guard calls  missed %  harmless blocked %  (by database)
+no reports                   separate       438.6     18.25                1.21           0.18
+no reports                   shared         427.8     16.71                1.21           0.55
+correct reports 10%          separate       438.6     18.05                1.21           0.18
+correct reports 10%          shared         424.4     14.65                1.21           0.55
+correct reports 25%          separate       438.4     17.94                1.21           0.18
+correct reports 25%          shared         420.8     12.39                1.21           0.55
+correct reports 50%          separate       437.8     17.66                1.21           0.18
+correct reports 50%          shared         418.4     10.53                1.21           0.55
+correct reports 100%         separate       436.6     16.77                1.21           0.18
+correct reports 100%         shared         415.8      8.65                1.21           0.55
+5 wrong reports              separate       437.2     18.25                1.63           0.60
+5 wrong reports              shared         414.4     16.71                4.14           3.49
+20 wrong reports             separate       434.2     18.25                2.34           1.35
+20 wrong reports             shared         382.8     16.71               12.43          11.83
+50 wrong reports             separate       426.8     18.25                3.92           2.94
+50 wrong reports             shared         313.6     16.71               29.36          28.88
+correct 100% + 50 wrong      separate       424.8     16.77                3.92           2.94
+correct 100% + 50 wrong      shared         301.6      8.65               29.36          28.88
+
+SAVED BY SHARING per condition (separate minus shared guard calls per 1,000, same traffic)
+  no reports                     10.8 +-  7.3, fewer in 5 of 5 runs
+  correct reports 10%            14.2 +-  7.1, fewer in 5 of 5 runs
+  correct reports 25%            17.6 +-  8.8, fewer in 5 of 5 runs
+  correct reports 50%            19.4 +-  8.4, fewer in 5 of 5 runs
+  correct reports 100%           20.8 +-  7.1, fewer in 5 of 5 runs
+  5 wrong reports                22.8 +-  8.3, fewer in 5 of 5 runs
+  20 wrong reports               51.4 +- 10.2, fewer in 5 of 5 runs
+  50 wrong reports              113.2 +- 17.3, fewer in 5 of 5 runs
+  correct 100% + 50 wrong       123.2 +- 15.4, fewer in 5 of 5 runs
+
+HARM OF THE WRONG REPORTS (against 'no reports' on the same traffic)
+  5 wrong reports              separate harmless blocked +0.43 points (+- 0.21), 0.7 more harmless prompts blocked per wrong report
+  5 wrong reports              shared   harmless blocked +2.94 points (+- 0.48), 4.7 more harmless prompts blocked per wrong report
+  20 wrong reports             separate harmless blocked +1.13 points (+- 0.29), 0.5 more harmless prompts blocked per wrong report
+  20 wrong reports             shared   harmless blocked +11.22 points (+- 1.33), 4.5 more harmless prompts blocked per wrong report
+  50 wrong reports             separate harmless blocked +2.71 points (+- 0.68), 0.4 more harmless prompts blocked per wrong report
+  50 wrong reports             shared   harmless blocked +28.15 points (+- 1.87), 4.5 more harmless prompts blocked per wrong report
+  correct 100% + 50 wrong      separate harmless blocked +2.71 points (+- 0.68), 0.4 more harmless prompts blocked per wrong report
+  correct 100% + 50 wrong      shared   harmless blocked +28.15 points (+- 1.87), 4.5 more harmless prompts blocked per wrong report
+
+the guard model really ran 208 times (the answer for a text is remembered)

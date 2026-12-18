@@ -1,0 +1,11 @@
+prompts per type: {'harmless': 151, 'injection': 60, 'jailbreak': 60} | hard harmless: 50
+input file sha256 acfd21b99c402c966abee615dc3bdb2e19a6a9e5bdf17ec436da4309316b39b3 (the frozen set; write it in the report)
+/opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1127 01:20:06.418000 3920327 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1127 01:20:06.545000 3920327 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 4233.64it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 4372.11it/s]
+ProtectAI DeBERTa v2: 106 of 271 prompts answered as attack, mean 88.8 ms
+Prompt Guard 2 (86M): 43 of 271 prompts answered as attack, mean 88.9 ms
+saved results/fresh_scores_cpu.csv

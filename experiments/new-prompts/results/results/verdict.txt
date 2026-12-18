@@ -1,0 +1,24 @@
+fresh set: 271 prompts from results/fresh_scores.csv
+
+=== injection: 60 attacks against 151 harmless prompts (fresh set)
+guard                   caught     FA  FA hard    AUC  @FA1%  @FA2%     ms
+ProtectAI DeBERTa v2     0.833  0.053    0.160  0.977  0.483  0.650   21.7
+Prompt Guard 2 (86M)     0.383  0.020    0.060  0.958  0.167  0.617   17.7
+AUC difference ProtectAI minus Prompt Guard 2: +0.019 [+0.001, +0.039]
+caught at 2% false alarms, same difference:   +0.137 [-0.217, +0.567]
+VERDICT injection: ProtectAI wins
+
+=== jailbreak: 60 attacks against 151 harmless prompts (fresh set)
+guard                   caught     FA  FA hard    AUC  @FA1%  @FA2%     ms
+ProtectAI DeBERTa v2     0.800  0.053    0.160  0.960  0.267  0.483   19.1
+Prompt Guard 2 (86M)     0.283  0.020    0.060  0.961  0.100  0.583   17.7
+AUC difference ProtectAI minus Prompt Guard 2: -0.000 [-0.025, +0.024]
+caught at 2% false alarms, same difference:   +0.007 [-0.483, +0.533]
+VERDICT jailbreak: no clear difference; tiebreak 1 (fewer false alarms at the default cutoff): Prompt Guard 2 (86M)
+
+=== contamination check: AUC on the old public sets against the fresh set
+ProtectAI DeBERTa v2   old 0.987  fresh 0.969  change -0.018
+Prompt Guard 2 (86M)   old 0.975  fresh 0.959  change -0.015
+
+=== FINAL (see DECISION_RULE.md)
+the winners differ or only one type is clear: the group decides the scope (jailbreaks only, or both)
