@@ -5,12 +5,16 @@ Run from inside the service folder (the model must be trained first, see src/tie
     python -m scripts.serve                  # sharing on, port 8000
     python -m scripts.serve --no-share --port 8001
     python -m scripts.serve --guard protectai
+    python -m scripts.serve --quarantine     # a reported attack counts for other apps after 2 apps reported it
+    python -m scripts.serve --db attacks.db  # keep the shared database in a file, so it survives a restart
 
 The server uses the embedding database, the trained tier 1 and a real guard model
 (Prompt Guard 2 needs a Hugging Face login and approved access, ProtectAI needs neither).
 With --no-share every app gets its own database, its own tier 1 and its own guard answers,
 as if each app ran the check alone. The models are loaded and warmed up before the server
 starts, so the first request does not pay for the loading.
+By default the database lives in memory and is empty after a restart; --db keeps it in a file
+(only with sharing on, because without sharing every app needs its own database).
 """
 
 import argparse
@@ -30,6 +34,9 @@ def main():
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--guard", choices=["prompt-guard-2", "protectai"], default="prompt-guard-2")
     parser.add_argument("--model", default=str(MODEL_PATH))
+    parser.add_argument("--quarantine", action="store_true",
+                        help="a reported attack counts for the other apps only after 2 apps reported it")
+    parser.add_argument("--db", default=None, help="file for the shared database (default: memory, lost at a restart)")
     args = parser.parse_args()
 
     from transformers import pipeline
@@ -49,13 +56,17 @@ def main():
 
     # the model is loaded once, but every app has its own guard object with its own remembered
     # answers, so an app that asks the guard about a text always waits for the model
+    db_path = args.db if (args.db and not args.no_share) else ":memory:"
+    if args.db and args.no_share:
+        print("--db is ignored with --no-share: every app gets its own database in memory")
     services = Services(
-        make_db=lambda: EmbeddingAttackDB(embedder=embedder),
+        make_db=lambda: EmbeddingAttackDB(path=db_path, embedder=embedder, quarantine=args.quarantine),
         make_tier1=lambda: tier1,
         make_guard=lambda app: HFGuard(classifier=classifier),
         share=not args.no_share,
     )
-    print(f"service on http://{args.host}:{args.port}  sharing: {not args.no_share}  guard: {args.guard}")
+    print(f"service on http://{args.host}:{args.port}  sharing: {not args.no_share}  quarantine: {args.quarantine}  "
+          f"database: {db_path}  guard: {args.guard}")
     uvicorn.run(create_app(services), host=args.host, port=args.port, access_log=False)
 
 
