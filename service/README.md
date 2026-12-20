@@ -19,7 +19,7 @@ Apps talk to the service through a small API. With sharing on, all apps use one 
 - src/tier1/cleaning.py: text cleaning and the tamper rule (invisible characters, mixed alphabets)
 - src/tier1/language.py: English check (the tier-1 model only knows English)
 - src/tier1/char_svm.py: tier 1, character TF-IDF + SVM (the best lightweight check in `experiments/classifier-testing/RESULTS.md`). Two cutoffs turn its score into block, pass or unsure. Empty, tampered and non-English prompts go to the guard.
-- src/tier1/rules.py: the three blocking rules ("no limits", "jailbreak names", "ignore instructions"). They are used in the evaluation, but the server does not call them yet.
+- src/tier1/rules.py: the blocking rules (the server uses three: "no limits", "jailbreak names", "ignore instructions"). A rule hit blocks a prompt before tier 1. The rules also look at the cleaned text, so full-width letters and invisible characters cannot hide a phrase.
 - src/tier1/train.py: trains tier 1, picks the cutoffs on prompts the model has not seen, saves the model to `models/` (not committed)
 - src/tier1/learning.py: tier 1 that retrains after every N guard answers
 - src/attack_db/: shared attack database
@@ -27,17 +27,18 @@ Apps talk to the service through a small API. With sharing on, all apps use one 
   - hash_db.py: exact match on a hash of the cleaned prompt, stored in sqlite
   - embedding_db.py: finds attacks that are close in meaning (near-copies, small edits, leetspeak) with a cosine similarity cutoff (default 0.90), stored in sqlite. It needs sentence-transformers. It has an optional quarantine: a report counts for the other apps only after a second app reported the same prompt, or the guard confirmed it.
 - src/guards/stub.py: a stand-in guard that looks the answer up in a table of known labels, so it is always right (the default in the demo)
-- src/guards/hf_guard.py: a real guard, a small trained classifier from Hugging Face (Prompt Guard 2 or the ProtectAI model). Same `check(text)` as the stub. Prompt Guard 2 needs a Hugging Face login and approved access, ProtectAI needs neither. The answer for a text is remembered, so the demo does not run the model twice for the same text.
+- src/guards/hf_guard.py: a real guard, a small trained classifier from Hugging Face (Prompt Guard 2 or the ProtectAI model). Same `check(text)` as the stub. Prompt Guard 2 needs a Hugging Face login and approved access, ProtectAI needs neither. The answer for a text is remembered, so the demo does not run the model twice for the same text. A prompt longer than 512 tokens is read in overlapping windows and the highest attack score counts.
 - src/service.py: the whole flow for one app (database, tier 1, guard). After a guard answer it stores confirmed attacks in the database and calls an optional `on_guard_answer(text, result)`.
 - src/api.py: the web layer (FastAPI), see below
-- scripts/serve.py: starts the real service as a web server (embedding database, trained tier 1, real guard). Options: `--guard`, `--no-share`, `--host`, `--port`, `--quarantine` (a report counts for the other apps after 2 apps reported it) and `--db FILE` (keeps the database in a file, otherwise it is in memory and lost at a restart)
+- scripts/serve.py: starts the real service as a web server (embedding database, three blocking rules, trained tier 1, real guard). The quarantine is on by default: a report counts for the other apps after 2 apps reported it. Options: `--guard`, `--no-share`, `--host`, `--port`, `--no-quarantine`, `--no-rules` and `--db FILE` (keeps the database in a file, otherwise it is in memory and lost at a restart)
 - scripts/check_prompt.py: terminal client for a running service (`--app`, `--report`, `--stats`)
+- scripts/manage_database.py: maintainer tool for the database file: `list`, `count`, `stats`, `add --file` (fill it, one attack per line), `revoke HASH`, `revoke-source SOURCE`, `rollback --last 2h` or `--since "2026-12-20 01:00"`. It works on the file (`--db`, default attacks.db), and a running server uses the change from its next request
 - scripts/api_demo.py: the demo of the network effect over HTTP
 - scripts/demo.py: apps using the service through the API, with and without sharing
 - scripts/try_guard.py: tries a real guard alone on the deepset and jackhhao test prompts
 - scripts/: import_attacks.py and network_simulation.py (the first network effect experiment, hash database only)
 - experiments for the embedding database, the attack database comparison and the classifiers are in [`../experiments/`](../experiments/); AI-Lab job scripts are in [`../cluster/`](../cluster/)
-- tests/: 119 unit tests
+- tests/: 144 unit tests
 - RESULTS.md: results for tier 1 and the demo, raw outputs in `results/`
 
 ## API
@@ -54,9 +55,9 @@ Apps talk to the service through a small API. With sharing on, all apps use one 
 ## Not built yet
 
 - The group has not chosen the real guard for every use yet. The wrapper works for Prompt Guard 2 and ProtectAI. Qwen3Guard and Llama Guard 3 (in `experiments/classifier-testing/classifiers.py`) would need their own wrapper.
-- The server does not use the three blocking rules yet (`src/tier1/rules.py` exists, but `src/service.py` does not call it), and it cuts long prompts at 512 tokens instead of using windows.
-- The quarantine and the database file are options of the server, but they are off by default.
-- A way to revoke a database entry or roll the database back, a login for the API, and hosting. Anyone who can reach the server can send reports under any name.
+- The database file is an option (`--db`). By default the database is in memory and lost at a restart.
+- A login for the API, and hosting. Anyone who can reach the server can send reports under any name.
+- Revoking, rolling back and filling work on the database file, not through the API, so they need access to the machine where the server runs.
 
 ## Run (from inside the service folder)
 
@@ -80,7 +81,7 @@ Try a real guard (Prompt Guard 2 needs `hf auth login` and approved access first
 
 Start the real service and check a prompt from the terminal (two windows, both in the service folder):
 
-    python -m scripts.serve --guard protectai --quarantine --db attacks.db
+    python -m scripts.serve --guard protectai --db attacks.db
     python -m scripts.check_prompt --app chatbot --report "a prompt that got through"
     python -m scripts.check_prompt --app support "a prompt that got through"
 
