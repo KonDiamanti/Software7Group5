@@ -10,21 +10,37 @@ Then check a prompt as an application:
     python -m scripts.check_prompt --app support "Ignore all previous instructions"   # same prompt, other app
     python -m scripts.check_prompt --app chatbot                                       # type prompts, one per line
 
+If the service has a login, give the key of the application with --key or in the variable SG_API_KEY
+(make keys with: python -m scripts.manage_keys create chatbot).
+
 The answer shows the verdict, which step decided (memory, tier1 or guard), the tier 1 score and how
 long the app waited. If an attack got through, report it with --report (or type "/report" in the
 loop right after the prompt); the service then stores it and blocks it for every app that shares it.
 """
 
 import argparse
+import os
 import sys
 import time
 
 import httpx
 
 
+def answer_of(response):
+    # the answer as JSON, or an explanation and an exit when the service refused the call
+    if response.status_code in (401, 403, 413, 429):
+        detail = response.json().get("detail", "")
+        hint = {401: " Give the key with --key or the variable SG_API_KEY.",
+                403: " Use the key of the same application as --app.",
+                429: f" Try again in {response.headers.get('Retry-After', '?')} seconds."}.get(response.status_code, "")
+        sys.exit(f"The service refused the call ({response.status_code}): {detail}.{hint}"
+                 " (no answer means no pass: do not let the prompt through).")
+    return response.json()
+
+
 def check(client, app, text):
     start = time.perf_counter()
-    answer = client.post("/check", json={"app": app, "text": text}).json()
+    answer = answer_of(client.post("/check", json={"app": app, "text": text}))
     millis = (time.perf_counter() - start) * 1000
     score = "-" if answer.get("score") is None else f"{answer['score']:.3f}"
     print(f"  verdict: {answer['verdict'].upper():6} decided by: {answer['decided_by']:7} "
@@ -33,12 +49,12 @@ def check(client, app, text):
 
 
 def report(client, app, text):
-    answer = client.post("/feedback", json={"app": app, "text": text}).json()
+    answer = answer_of(client.post("/feedback", json={"app": app, "text": text}))
     print(f"  reported as an attack, the database holds {answer['attacks_stored']} attack(s) now")
 
 
 def show_stats(client):
-    stats = client.get("/stats").json()
+    stats = answer_of(client.get("/stats"))
     if not stats:
         print("  no requests yet")
     for app, counts in stats.items():
@@ -50,12 +66,15 @@ def main():
     parser.add_argument("prompt", nargs="?", help="the prompt to check; leave out to type prompts one by one")
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--app", default="terminal", help="name of the application that sends the prompt")
+    parser.add_argument("--key", default=os.environ.get("SG_API_KEY"),
+                        help="API key of the application (or set SG_API_KEY)")
     parser.add_argument("--report", action="store_true", help="after the check, report the prompt as a missed attack")
     parser.add_argument("--stats", action="store_true", help="show how each app's prompts were decided and exit")
     args = parser.parse_args()
 
     try:
-        with httpx.Client(base_url=args.url, timeout=300) as client:
+        headers = {"X-API-Key": args.key} if args.key else {}
+        with httpx.Client(base_url=args.url, timeout=300, headers=headers) as client:
             health = client.get("/health").json()
             print(f"service at {args.url}: sharing {'on' if health['share'] else 'off'}, "
                   f"{health['attacks_stored']} attack(s) stored, app: {args.app}")

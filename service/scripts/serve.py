@@ -8,6 +8,12 @@ Run from inside the service folder (the model must be trained first, see src/tie
     python -m scripts.serve --no-quarantine  # a reported attack counts for all apps at once
     python -m scripts.serve --no-rules       # without the three blocking rules in front of tier 1
     python -m scripts.serve --db attacks.db  # keep the shared database in a file, so it survives a restart
+    python -m scripts.serve --no-auth        # no login: for tests on your own machine only
+
+Login: every call except /health needs an API key in the header X-API-Key, one key per application.
+Make keys with scripts/manage_keys.py (they are kept, as hashes, in --keys FILE, default keys.json).
+An application can only use its own name, and may call at most --rate-limit times a minute (default 60,
+0 means no limit). Without keys nobody gets in. --no-auth switches the login off and prints a warning.
 
 The server uses the embedding database, the three blocking rules and the trained tier 1 in front of a real guard model
 (Prompt Guard 2 needs a Hugging Face login and approved access, ProtectAI needs neither).
@@ -26,6 +32,7 @@ from pathlib import Path
 import uvicorn
 
 from src.api import Services, create_app
+from src.auth import Auth, KeyStore, RateLimiter
 from src.guards.hf_guard import MODELS, HFGuard
 
 MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "tier1_char_svm_more_data.joblib"
@@ -59,6 +66,10 @@ def main():
                         help="a reported attack counts for all apps at once")
     parser.add_argument("--no-rules", action="store_true", help="do not use the three blocking rules in front of tier 1")
     parser.add_argument("--db", default=None, help="file for the shared database (default: memory, lost at a restart)")
+    parser.add_argument("--keys", default="keys.json", help="file with the API keys (default keys.json)")
+    parser.add_argument("--no-auth", action="store_true", help="no login: anybody who can reach the server can use it")
+    parser.add_argument("--rate-limit", type=int, default=60,
+                        help="calls per minute for each application (default 60, 0 = no limit)")
     args = parser.parse_args()
     if args.quarantine and args.no_quarantine:
         parser.error("--quarantine and --no-quarantine cannot be used together")
@@ -83,9 +94,20 @@ def main():
     db_path = args.db if (args.db and not args.no_share) else ":memory:"
     services = build_services(tier1, embedder, classifier, share=not args.no_share, quarantine=quarantine,
                               rules=not args.no_rules, db_path=db_path)
+    if args.no_auth:
+        auth, login = None, "OFF"
+    else:
+        auth = Auth(KeyStore(args.keys), RateLimiter(limit=args.rate_limit))
+        login = f"on ({args.keys}, {auth.keys.count()} keys, {args.rate_limit or 'no'} calls/min per app)"
     print(f"service on http://{args.host}:{args.port}  sharing: {not args.no_share}  quarantine: {quarantine}  "
-          f"rules: {not args.no_rules}  database: {db_path}  guard: {args.guard}")
-    uvicorn.run(create_app(services), host=args.host, port=args.port, access_log=False)
+          f"rules: {not args.no_rules}  database: {db_path}  guard: {args.guard}  login: {login}")
+    if auth is None:
+        print("WARNING: login is off. Anybody who can reach this server can send prompts and reports. "
+              "Do not expose it to the internet like this.")
+    elif auth.keys.count() == 0:
+        print(f"No keys yet, so every call is refused. Make one with: python -m scripts.manage_keys create APP "
+              f"--keys {args.keys}")
+    uvicorn.run(create_app(services, auth=auth), host=args.host, port=args.port, access_log=False)
 
 
 if __name__ == "__main__":

@@ -1,11 +1,12 @@
 """Demo of the network effect through the HTTP API: three apps send one attack to a running server.
 
-Start a server first (in another window, from the same folder):
+Start a server first (in another window, from the same folder). The demo sends from three apps and
+has no keys, so the server must run without the login (--no-auth):
 
-    python -m scripts.serve                          # sharing on, port 8000
+    python -m scripts.serve --no-auth                # sharing on, port 8000
     python -m scripts.api_demo --url http://127.0.0.1:8000
 
-    python -m scripts.serve --no-share --port 8001   # a fresh server, sharing off
+    python -m scripts.serve --no-auth --no-share --port 8001   # a fresh server, sharing off
     python -m scripts.api_demo --url http://127.0.0.1:8001
 
 Use a fresh server for every run: the attack is stored in the database of the server, so a second
