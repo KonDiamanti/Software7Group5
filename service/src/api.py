@@ -4,7 +4,7 @@
 #   POST /check     {"app": "chatbot", "text": "..."}  ->  block or pass, and what decided it
 #   POST /feedback  {"app": "chatbot", "text": "..."}  ->  stores a missed attack in the shared database
 #   GET  /stats     how each app's prompts were decided (memory, tier 1 or guard)
-#   GET  /health    is the service running, how many attacks are stored
+#   GET  /health    is the service running, how many attacks are stored (with a login, only "ok" without a key)
 #
 # With a login (create_app(services, auth=Auth(...))) every call except /health needs the header
 # X-API-Key. The key says which application calls, the "app" of the request must be that
@@ -155,7 +155,9 @@ def create_app(services: Services, auth=None, max_body=MAX_BODY) -> FastAPI:
         return {name: dict(state.stats) for name, state in services.apps.items()}
 
     @api.get("/health")
-    async def health():
+    async def health(x_api_key: str | None = Header(default=None)):
+        if auth is not None and auth.keys.app_for(x_api_key) is None:
+            return {"status": "ok"}   # without a key only whether the service runs, nothing about its use
         return {"status": "ok", "share": services.share, "apps": len(services.apps),
                 "attacks_stored": services.attacks_stored()}
 

@@ -71,7 +71,7 @@ class LoginTests(unittest.TestCase):
 
     def test_a_refused_call_does_not_reach_the_service(self):
         call(self.client, "/feedback", "chatbot", "odd attack")      # no key
-        health = self.client.get("/health").json()
+        health = self.client.get("/health", headers={"X-API-Key": self.keys["chatbot"]}).json()
         self.assertEqual(health["attacks_stored"], 0)
         self.assertEqual(health["apps"], 0)
 
@@ -86,8 +86,21 @@ class LoginTests(unittest.TestCase):
         stats = self.client.get("/stats", headers={"X-API-Key": self.keys["chatbot"]}).json()
         self.assertEqual(list(stats), ["chatbot"])
 
-    def test_health_needs_no_key(self):
-        self.assertEqual(self.client.get("/health").status_code, 200)
+    def test_health_needs_no_key_but_tells_nothing_without_one(self):
+        call(self.client, "/feedback", "chatbot", "odd attack", key=self.keys["chatbot"])
+        for headers in ({}, {"X-API-Key": "sg_wrong"}):
+            answer = self.client.get("/health", headers=headers)
+            self.assertEqual(answer.status_code, 200)
+            self.assertEqual(answer.json(), {"status": "ok"})
+        full = self.client.get("/health", headers={"X-API-Key": self.keys["chatbot"]}).json()
+        self.assertEqual(full["attacks_stored"], 1)
+        self.assertIn("apps", full)
+
+    def test_a_health_call_does_not_use_up_the_limit(self):
+        client, keys, _, _ = make_setup(self, limit=2)
+        for _ in range(5):
+            client.get("/health", headers={"X-API-Key": keys["chatbot"]})
+        self.assertEqual(call(client, "/check", "chatbot", "nice day", key=keys["chatbot"]).status_code, 200)
 
     def test_a_deleted_key_stops_working_without_a_restart(self):
         self.assertEqual(call(self.client, "/check", "chatbot", "nice day", key=self.keys["chatbot"]).status_code, 200)

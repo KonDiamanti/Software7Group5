@@ -58,7 +58,7 @@ Apps talk to the service through a small API. With sharing on, all apps use one 
 
 - The group has not chosen the real guard for every use yet. The wrapper works for Prompt Guard 2 and ProtectAI. Qwen3Guard and Llama Guard 3 (in `experiments/classifier-testing/classifiers.py`) would need their own wrapper.
 - The database file is an option (`--db`). By default the database is in memory and lost at a restart.
-- Hosting: the server is started by hand on one machine. The login protects it, but it has no HTTPS of its own (put a tunnel or a proxy in front of it), no limit per address for wrong keys, and it is not tested under load.
+- Hosting: the server is started by hand on one machine. The login protects it, but it has no HTTPS of its own (put a tunnel or a proxy in front of it, see HOSTING.md), no limit per address for wrong keys, and it is not tested under load.
 - Revoking, rolling back and filling work on the database file, not through the API, so they need access to the machine where the server runs.
 
 ## Run (from inside the service folder)

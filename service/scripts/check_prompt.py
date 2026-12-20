@@ -76,8 +76,11 @@ def main():
         headers = {"X-API-Key": args.key} if args.key else {}
         with httpx.Client(base_url=args.url, timeout=300, headers=headers) as client:
             health = client.get("/health").json()
-            print(f"service at {args.url}: sharing {'on' if health['share'] else 'off'}, "
-                  f"{health['attacks_stored']} attack(s) stored, app: {args.app}")
+            if "share" in health:
+                print(f"service at {args.url}: sharing {'on' if health['share'] else 'off'}, "
+                      f"{health['attacks_stored']} attack(s) stored, app: {args.app}")
+            else:   # with a login, /health tells nothing more than "ok" to a caller without a valid key
+                print(f"service at {args.url}, app: {args.app}")
             if args.stats:
                 show_stats(client)
                 return
