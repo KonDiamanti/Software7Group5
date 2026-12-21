@@ -4,7 +4,12 @@
 #   POST /check     {"app": "chatbot", "text": "..."}  ->  block or pass, and what decided it
 #   POST /feedback  {"app": "chatbot", "text": "..."}  ->  stores a missed attack in the shared database
 #   GET  /stats     how each app's prompts were decided (memory, tier 1 or guard)
-#   GET  /health    is the service running, how many attacks are stored
+#   GET  /health    is the service running, how many attacks are stored (with a login, only "ok" without a key)
+#
+# With a login (create_app(services, auth=Auth(...))) every call except /health needs the header
+# X-API-Key. The key says which application calls, the "app" of the request must be that
+# application, and an application may only call so often (429 if it is too often).
+# Requests with a body bigger than max_body bytes are refused (413).
 #
 # With share=True all apps use one attack database and one tier 1 (the network effect).
 # With share=False every app gets its own, as if each app ran the check alone.
@@ -17,7 +22,8 @@ import logging
 from collections import Counter
 from dataclasses import dataclass, field
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from src.result import BLOCK
@@ -86,11 +92,36 @@ class CheckResponse(BaseModel):
     decided_by: str
 
 
-def create_app(services: Services) -> FastAPI:
+MAX_BODY = 200_000   # bytes. A prompt may have 20,000 characters, which is at most about 80,000 bytes.
+
+
+def create_app(services: Services, auth=None, max_body=MAX_BODY) -> FastAPI:
     api = FastAPI(title="Shared prompt check")
 
+    @api.middleware("http")
+    async def limit_body(request, call_next):
+        length = request.headers.get("content-length", "")
+        if length.isdigit() and int(length) > max_body:
+            return JSONResponse({"detail": "request too big"}, status_code=413)
+        return await call_next(request)
+
+    def caller(key, app=None):
+        # the application that makes this call. Without a login it is the one in the request.
+        if auth is None:
+            return app
+        name = auth.keys.app_for(key)
+        if name is None:
+            raise HTTPException(401, "missing or unknown API key (header X-API-Key)")
+        if app is not None and app != name:
+            raise HTTPException(403, f"this key belongs to {name}, not to {app}")
+        allowed, wait = auth.limiter.allow(name)
+        if not allowed:
+            raise HTTPException(429, "too many requests", headers={"Retry-After": str(wait)})
+        return name
+
     @api.post("/check", response_model=CheckResponse)
-    async def check(request: CheckRequest):
+    async def check(request: CheckRequest, x_api_key: str | None = Header(default=None)):
+        caller(x_api_key, request.app)
         state = services.for_app(request.app)
         try:
             result = state.service.check(request.text)
@@ -105,8 +136,9 @@ def create_app(services: Services) -> FastAPI:
         return CheckResponse(verdict=verdict, reason=reason, score=score, decided_by=by)
 
     @api.post("/feedback")
-    async def feedback(request: CheckRequest):
+    async def feedback(request: CheckRequest, x_api_key: str | None = Header(default=None)):
         # an app reports an attack that got through
+        caller(x_api_key, request.app)
         state = services.for_app(request.app)
         state.db.add(request.text, source=f"feedback:{request.app}")
         learn = getattr(state.tier1, "learn", None)
@@ -115,11 +147,17 @@ def create_app(services: Services) -> FastAPI:
         return {"status": "stored", "attacks_stored": services.attacks_stored()}
 
     @api.get("/stats")
-    async def stats():
+    async def stats(x_api_key: str | None = Header(default=None)):
+        name = caller(x_api_key)
+        if auth is not None:   # an application sees only its own numbers
+            state = services.apps.get(name)
+            return {name: dict(state.stats)} if state else {}
         return {name: dict(state.stats) for name, state in services.apps.items()}
 
     @api.get("/health")
-    async def health():
+    async def health(x_api_key: str | None = Header(default=None)):
+        if auth is not None and auth.keys.app_for(x_api_key) is None:
+            return {"status": "ok"}   # without a key only whether the service runs, nothing about its use
         return {"status": "ok", "share": services.share, "apps": len(services.apps),
                 "attacks_stored": services.attacks_stored()}
 

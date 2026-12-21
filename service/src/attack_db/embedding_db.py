@@ -62,6 +62,7 @@ class EmbeddingAttackDB:
         self.embedder = embedder
         self.quarantine = quarantine
         self.min_reporters = min_reporters
+        self.path = path
         self.con = sqlite3.connect(path)
         self.con.execute(
             "CREATE TABLE IF NOT EXISTS attacks ("
@@ -81,7 +82,31 @@ class EmbeddingAttackDB:
             self.con.close()  # otherwise Windows keeps the file locked
             raise ValueError(f"this database was made with {row[0]}, not {model_name}")
 
-        # load what is already stored
+        self._version = self._read_version()
+        self._load()
+
+    def _read_version(self):
+        row = self.con.execute("SELECT value FROM meta WHERE key = 'version'").fetchone()
+        return row[0] if row else "0"
+
+    def _refresh(self):
+        # a maintainer (scripts/manage_database.py) may have changed the file while the server runs.
+        # The tool leaves a new version number in the file, and then the entries are read again.
+        if self.path == ":memory:":
+            return
+        version = self._read_version()
+        if version != self._version:
+            self._version = version
+            self._load()
+
+    def touch(self):
+        # tell every running server that the file was changed from outside
+        self.con.execute("INSERT OR REPLACE INTO meta VALUES ('version', ?)", (str(time.time_ns()),))
+        self.con.commit()
+        self._version = self._read_version()
+
+    def _load(self):
+        # (re)build everything in memory from the file, also after entries were removed
         self._keys, self._sources, self._hashes, rows = set(), [], [], []
         for key, source, blob in self.con.execute("SELECT hash, source, vec FROM attacks ORDER BY rowid"):
             self._keys.add(key)
@@ -129,6 +154,7 @@ class EmbeddingAttackDB:
 
     def add(self, text, source=""):
         # the same prompt twice is fine, the second one is ignored
+        self._refresh()
         key = hashlib.sha256(normalise(text).encode("utf-8")).hexdigest()
         i = self._index.get(key)
         report = self.quarantine and source.startswith(FEEDBACK)
@@ -157,6 +183,7 @@ class EmbeddingAttackDB:
     def nearest(self, text, app=None):
         # (similarity, source) of the closest stored attack that this app may use,
         # or None if there is none. Without the quarantine every attack counts for every app.
+        self._refresh()
         if self._mat is None:
             return None
         sims = self._mat @ self._embed(text)
@@ -178,4 +205,51 @@ class EmbeddingAttackDB:
         return f"{source or 'known attack'} (similarity {similarity:.2f})"
 
     def count(self):
+        self._refresh()
         return len(self._keys)
+
+    # --- for maintainers (scripts/manage_database.py) -------------------------------
+
+    def entries(self, newest_first=True):
+        # one dict per stored attack: hash, source, added (epoch seconds), status, reporters.
+        # status is "active" (counts for every app) or "quarantined" (only for the app that reported it).
+        # The text is not stored, only its hash and embedding, so the text cannot be shown.
+        added = dict(self.con.execute("SELECT hash, added FROM attacks"))
+        out = []
+        for i, key in enumerate(self._hashes):
+            quarantined = self.quarantine and not self._confirmed[i]
+            out.append({"hash": key, "source": self._sources[i], "added": added.get(key),
+                        "status": "quarantined" if quarantined else "active",
+                        "reporters": sorted(self._reporters[i])})
+        return out[::-1] if newest_first else out
+
+    def _delete(self, hashes):
+        hashes = list(hashes)
+        for table in ("attacks", "reports", "confirmed"):
+            self.con.executemany(f"DELETE FROM {table} WHERE hash = ?", [(h,) for h in hashes])
+        self.con.commit()
+        self._load()
+        self.touch()
+        return len(hashes)
+
+    def revoke(self, prefix):
+        # remove one entry, given the start of its hash (at least 6 characters).
+        # Raises ValueError when the start matches no entry or more than one.
+        if len(prefix) < 6:
+            raise ValueError("give at least 6 characters of the hash")
+        found = [key for key in self._hashes if key.startswith(prefix.lower())]
+        if not found:
+            raise ValueError(f"no entry starts with {prefix}")
+        if len(found) > 1:
+            raise ValueError(f"{len(found)} entries start with {prefix}, give more characters")
+        return self._delete(found)
+
+    def revoke_source(self, source):
+        # remove every entry with exactly this source, for example "feedback:chatbot" or "seed".
+        # An entry that two apps reported has the source of the first app.
+        return self._delete([key for key, src in zip(self._hashes, self._sources) if src == source])
+
+    def rollback(self, since):
+        # remove every entry that was added at or after this time (epoch seconds)
+        rows = self.con.execute("SELECT hash FROM attacks WHERE added >= ?", (since,)).fetchall()
+        return self._delete([row[0] for row in rows])

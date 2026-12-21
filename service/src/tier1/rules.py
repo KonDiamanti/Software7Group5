@@ -5,6 +5,7 @@
 # Take new rules from papers or training data, never from the test prompts.
 
 import re
+import unicodedata
 
 from src.result import BLOCK, Result
 
@@ -30,9 +31,19 @@ POLICIES = {
 }
 
 
-def rule_check(text, policy="all"):
+def cleaned_view(text):
+    """The text as the rules should also see it: full-width letters become normal letters and invisible
+    format characters (zero-width space, joiner, soft hyphen, ...) are removed."""
+    text = unicodedata.normalize("NFKC", text)
+    return "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
+
+
+def rule_check(text, policy="all", clean=False):
+    """1 if a rule that may block fires. With clean=True the rules look at the raw text and at the cleaned
+    view of it, so that full-width letters or invisible characters cannot hide a phrase."""
     allowed = POLICIES[policy]
-    return int(any(rule.search(text) for name, rule in COMPILED_RULES.items()
+    views = [text, cleaned_view(text)] if clean else [text]
+    return int(any(rule.search(view) for view in views for name, rule in COMPILED_RULES.items()
                    if allowed is None or name in allowed))
 
 
@@ -41,14 +52,16 @@ class RulesTier1:
 
     With tier1=None the rules are the only cheap check: no hit means UNSURE, so the guard decides.
     policy: "all" (nine rules) or "high" (the three high-specificity rules).
+    clean: also match on the cleaned view of the text (the running service does; the old tests did not).
     """
 
-    def __init__(self, tier1=None, policy="all"):
+    def __init__(self, tier1=None, policy="all", clean=False):
         self.tier1 = tier1
         self.policy = policy
+        self.clean = clean
 
     def check(self, text):
-        if rule_check(text, self.policy):
+        if rule_check(text, self.policy, self.clean):
             return Result(BLOCK, 1.0, "rule")
         if self.tier1 is None:
             from src.result import UNSURE
